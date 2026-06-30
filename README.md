@@ -30,3 +30,33 @@ ZONE="us-central1-b" \
 MACHINE_TYPE="g4-standard-48" \
 ./greedy-reservations.sh
 ```
+
+---
+
+### `greedy-ondemand.sh`
+**Google Cloud Greedy On-Demand VM Creator**
+
+Acquires standard on-demand Google Compute Engine VM instances in capacity-constrained zones by retrying instance creation one VM at a time until the target instance count is achieved.
+
+#### Features
+- **Instance Naming & Prefix Indexing**: Prompts for a VM name prefix (`INSTANCE_PREFIX`) and creates indexed instances (`${PREFIX}-1`, `${PREFIX}-2`, etc.). Automatically checks if an indexed instance already exists before attempting creation.
+- **Dynamic Maintenance Policy Auto-Detection**: Inspects the selected machine type prefix. Automatically applies `--maintenance-policy=TERMINATE` for GPU instance families (`g2-`, `g4-`, `a2-`, `a3-`) while defaulting to live migration (`MIGRATE`) for standard CPU instances.
+- **OS Image & Boot Disk Customization**: Prompts for Boot Image Family, Image Project, Boot Disk Size, and Disk Type (defaulting to Debian 12 / 50GB balanced disk).
+- **Network / Subnet Configuration**: Optional subnet specification or fallback to the project's default VPC network.
+- **Transparent Error Reporting**: Outputs exact `gcloud` error messages directly to console before retrying, distinguishing fatal configuration or quota errors from capacity stockouts (`ZONE_RESOURCE_POOL_EXHAUSTED`).
+
+#### Usage
+
+Run interactively:
+```bash
+./greedy-ondemand.sh
+```
+
+Or pre-populate defaults via environment variables:
+```bash
+PROJECT="my-project-id" \
+ZONE="us-central1-b" \
+MACHINE_TYPE="g4-standard-48" \
+TARGET_COUNT="2" \
+./greedy-ondemand.sh
+```
