@@ -1,5 +1,4 @@
-# capacity_tools
-Capacity Tooling for Google Cloud
+# Capacity Tooling for Google Cloud
 
 ---
 
